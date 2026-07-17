@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "复制解锁 & 网站优化助手",
+  "version": "1.0.0",
+  "description": "解除 CSDN / 知乎 / B站 / 小红书 / 抖音 / 掘金 / 简书 / 百度文库等网站的复制限制与右键屏蔽,并提供阅读美化与去广告优化。兼容 Chrome / Edge / Via 浏览器。",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "复制解锁 & 网站优化助手",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "*://*.csdn.net/*",
+    "*://*.zhihu.com/*",
+    "*://*.bilibili.com/*",
+    "*://*.xiaohongshu.com/*",
+    "*://*.douyin.com/*",
+    "*://*.juejin.cn/*",
+    "*://*.jianshu.com/*",
+    "*://*.baidu.com/*",
+    "*://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["inject.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles/content.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["styles/*.css", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

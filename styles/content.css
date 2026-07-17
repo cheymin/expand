@@ -1,0 +1,281 @@
+/* =====================================================================
+   复制解锁 & 网站优化助手 —— 内容样式表
+   所有规则均通过 <html> 元素上的 class 门控,由 content.js 按用户设置切换:
+     html.cu-unlock          通用:重新开启文本选择 / 右键 / 拖拽
+     html.cu-csdn.cu-beautify      CSDN 美化
+     html.cu-zhihu.cu-beautify     知乎美化
+     html.cu-bilibili.cu-beautify  哔哩哔哩专栏美化
+     html.cu-xhs.cu-beautify       小红书美化
+     html.cu-juejin.cu-beautify    掘金美化
+     html.cu-jianshu.cu-beautify   简书美化
+     html.cu-wenku.cu-beautify     百度文库美化
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+ * 通用:解除 user-select / 选中 / 拖拽限制
+ * ------------------------------------------------------------------- */
+html.cu-unlock body,
+html.cu-unlock body * {
+  -webkit-user-select: auto !important;
+  -moz-user-select: auto !important;
+  user-select: auto !important;
+  -webkit-touch-callout: auto !important;
+}
+html.cu-unlock [unselectable="on"],
+html.cu-unlock [unselectable="true"] {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  unselectable: off !important;
+}
+html.cu-unlock [oncontextmenu],
+html.cu-unlock [onselectstart],
+html.cu-unlock [oncopy] {
+  /* 仅用于提示:实际属性已由 inject.js 移除 */
+}
+
+/* 隐藏"登录后复制"类遮罩与按钮(通用兜底,具体站点再细化) */
+html.cu-unlock .hljs-button,
+html.cu-unlock .code-block-button,
+html.cu-unlock [class*="login-copy"],
+html.cu-unlock [class*="copy-login"] {
+  display: none !important;
+}
+
+/* =====================================================================
+ * CSDN 美化
+ * ================================================================== */
+html.cu-csdn.cu-beautify #aside-content,
+html.cu-csdn.cu-beautify .recommend-right,
+html.cu-csdn.cu-beautify #recommend-right,
+html.cu-csdn.cu-beautify .passport-login-container,
+html.cu-csdn.cu-beautify .passport-login-tip,
+html.cu-csdn.cu-beautify #tool-wrapper,
+html.cu-csdn.cu-beautify .csdn-side-toolbar,
+html.cu-csdn.cu-beautify .recommend-box,
+html.cu-csdn.cu-beautify .comment-edit-box,
+html.cu-csdn.cu-beautify .recommend-item-box,
+html.cu-csdn.cu-beautify .aside-box,
+html.cu-csdn.cu-beautify .programmer1Box,
+html.cu-csdn.cu-beautify .blog_container_aside,
+html.cu-csdn.cu-beautify .toolbar-advert,
+html.cu-csdn.cu-beautify .adsense,
+html.cu-csdn.cu-beautify #adContent,
+html.cu-csdn.cu-beautify .meau-gotop-box,
+html.cu-csdn.cu-beautify .mask {
+  display: none !important;
+}
+/* 文章主体加宽 */
+html.cu-csdn.cu-beautify #main,
+html.cu-csdn.cu-beautify .main-content,
+html.cu-csdn.cu-beautify #article {
+  width: 90% !important;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  float: none !important;
+}
+html.cu-csdn.cu-beautify #article_content,
+html.cu-csdn.cu-beautify .article_content,
+html.cu-csdn.cu-beautify #content_views {
+  font-size: 16px !important;
+  line-height: 1.85 !important;
+  color: #2c3338 !important;
+}
+/* 代码块:移除"登录后复制"遮罩,显示完整代码 */
+html.cu-csdn.cu-beautify pre,
+html.cu-csdn.cu-beautify pre code {
+  max-height: none !important;
+  overflow: auto !important;
+  user-select: text !important;
+}
+html.cu-csdn.cu-beautify .hide-preCode-box,
+html.cu-csdn.cu-beautify .code-article-content .hide-preCode,
+html.cu-csdn.cu-beautify .more-lines,
+html.cu-csdn.cu-beautify .sign-mask,
+html.cu-csdn.cu-beautify [class*="hide-code"] {
+  display: none !important;
+}
+html.cu-csdn.cu-beautify pre::before,
+html.cu-csdn.cu-beautify .code-block .sign {
+  display: none !important;
+}
+
+/* =====================================================================
+ * 知乎美化
+ * ================================================================== */
+html.cu-zhihu.cu-beautify .Question-side,
+html.cu-zhihu.cu-beautify .GlobalSideBar,
+html.cu-zhihu.cu-beautify .ContentLayout-sideColumn,
+html.cu-zhihu.cu-beautify .Pc-word-card-mobile,
+html.cu-zhihu.cu-beautify .Modal-wrapper,
+html.cu-zhihu.cu-beautify .signFlowModal,
+html.cu-zhihu.cu-beautify .Modal-explore,
+html.cu-zhihu.cu-beautify .AdblockBanner,
+html.cu-zhihu.cu-beautify .DownloadGuide,
+html.cu-zhihu.cu-beautify .OpenInAppButton,
+html.cu-zhihu.cu-beautify .ContentItem-actions Sticky,
+html.cu-zhihu.cu-beautify .CornerButtons,
+html.cu-zhihu.cu-beautify .QuestionToInvite,
+html.cu-zhihu.cu-beautify .Question-mainColumnLogin,
+html.cu-zhihu.cu-beautify button[aria-label="打开应用"] {
+  display: none !important;
+}
+html.cu-zhihu.cu-beautify .Question-main,
+html.cu-zhihu.cu-beautify .Question-mainColumn,
+html.cu-zhihu.cu-beautify .Post-main,
+html.cu-zhihu.cu-beautify .Post-Sub {
+  width: 90% !important;
+  max-width: 1000px !important;
+  margin: 0 auto !important;
+}
+html.cu-zhihu.cu-beautify .RichContent-inner,
+html.cu-zhihu.cu-beautify .Post-RichText {
+  font-size: 16px !important;
+  line-height: 1.85 !important;
+  color: #2c3338 !important;
+}
+/* 展开被折叠的回答 */
+html.cu-zhihu.cu-beautify .RichContent.is-collapsed .RichContent-inner {
+  max-height: none !important;
+}
+html.cu-zhihu.cu-beautify .ContentItem-expandButton {
+  display: none !important;
+}
+
+/* =====================================================================
+ * 哔哩哔哩专栏美化
+ * ================================================================== */
+html.cu-bilibili.cu-beautify .article-list,
+html.cu-bilibili.cu-beautify .right-side-bar,
+html.cu-bilibili.cu-beautify .article-read-panel-sider,
+html.cu-bilibili.cu-beautify .bilibili-helper,
+html.cu-bilibili.cu-beautify .login-tip,
+html.cu-bilibili.cu-beautify .openapp-btn,
+html.cu-bilibili.cu-beautify .float-nav {
+  display: none !important;
+}
+html.cu-bilibili.cu-beautify .article-container,
+html.cu-bilibili.cu-beautify .article-read-panel {
+  width: 90% !important;
+  max-width: 900px !important;
+  margin: 0 auto !important;
+}
+html.cu-bilibili.cu-beautify .article-content {
+  font-size: 16px !important;
+  line-height: 1.85 !important;
+}
+
+/* =====================================================================
+ * 小红书美化
+ * ================================================================== */
+html.cu-xhs.cu-beautify .download-bar,
+html.cu-xhs.cu-beautify .side-bar,
+html.cu-xhs.cu-beautify .login-modal,
+html.cu-xhs.cu-beautify .RedSystem,
+html.cu-xhs.cu-beautify .open-app,
+html.cu-xhs.cu-beautify [class*="DownloadBar"],
+html.cu-xhs.cu-beautify [class*="OpenApp"] {
+  display: none !important;
+}
+
+/* =====================================================================
+ * 抖音美化(网页版)
+ * ================================================================== */
+html.cu-douyin.cu-beautify .download-guide,
+html.cu-douyin.cu-beautify .open-app-banner,
+html.cu-douyin.cu-beautify [class*="DownloadGuide"],
+html.cu-douyin.cu-beautify [class*="OpenAppBanner"] {
+  display: none !important;
+}
+
+/* =====================================================================
+ * 掘金美化
+ * ================================================================== */
+html.cu-juejin.cu-beautify .sidebar,
+html.cu-juejin.cu-beautify .article-suspended-panel,
+html.cu-juejin.cu-beautify .login-modal,
+html.cu-juejin.cu-beautify .recommended-area,
+html.cu-juejin.cu-beautify .author-block,
+html.cu-juejin.cu-beautify .aside,
+html.cu-juejin.cu-beautify .book-cont,
+html.cu-juejin.cu-beautify .extension {
+  display: none !important;
+}
+html.cu-juejin.cu-beautify .main-area,
+html.cu-juejin.cu-beautify .article-area {
+  width: 90% !important;
+  max-width: 980px !important;
+  margin: 0 auto !important;
+}
+html.cu-juejin.cu-beautify .article-content {
+  font-size: 16px !important;
+  line-height: 1.85 !important;
+}
+
+/* =====================================================================
+ * 简书美化
+ * ================================================================== */
+html.cu-jianshu.cu-beautify aside,
+html.cu-jianshu.cu-beautify #web-note-ad-1,
+html.cu-jianshu.cu-beautify #web-note-ad-2,
+html.cu-jianshu.cu-beautify .note-bottom,
+html.cu-jianshu.cu-beautify .side-tool,
+html.cu-jianshu.cu-beautify .login,
+html.cu-jianshu.cu-beautify .download-app,
+html.cu-jianshu.cu-beautify .recommend-collection,
+html.cu-jianshu.cu-beautify .include-collection,
+html.cu-jianshu.cu-beautify .support-author {
+  display: none !important;
+}
+html.cu-jianshu.cu-beautify #list-container,
+html.cu-jianshu.cu-beautify .article .show-content,
+html.cu-jianshu.cu-beautify .post-content {
+  font-size: 16px !important;
+  line-height: 1.85 !important;
+  color: #2c3338 !important;
+}
+
+/* =====================================================================
+ * 百度文库美化(有限支持)
+ * ================================================================== */
+html.cu-wenku.cu-beautify .ad-wrapper,
+html.cu-wenku.cu-beautify .doc-banner,
+html.cu-wenku.cu-beautify .right-wrap,
+html.cu-wenku.cu-beautify .login-intercept,
+html.cu-wenku.cu-beautify .pay-pop,
+html.cu-wenku.cu-beautify #html-reader-go-to-top,
+html.cu-wenku.cu-beautify .more-button {
+  display: none !important;
+}
+html.cu-wenku.cu-unlock #doc .ie-fix,
+html.cu-wenku.cu-unlock .reader-inner,
+html.cu-wenku.cu-unlock .doc-content {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+/* =====================================================================
+ * 阅读模式浮层(可选,由 content.js 注入开关按钮)
+ * ================================================================== */
+#cu-toolbar-btn {
+  position: fixed;
+  z-index: 2147483646;
+  right: 16px;
+  bottom: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 44px;
+  text-align: center;
+  opacity: 0.85;
+  transition: opacity 0.2s, transform 0.2s;
+}
+#cu-toolbar-btn:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>复制解锁 & 网站优化助手 · 设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-head">
+      <h1>
+        <svg width="30" height="30" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-6px;margin-right:8px">
+          <rect x="6" y="10" width="24" height="30" rx="4" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+          <rect x="16" y="6" width="26" height="32" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+          <path d="M22 22 h12 M22 28 h12 M22 34 h7" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        复制解锁 & 网站优化助手
+      </h1>
+      <p class="lead">解除各网站复制限制、右键屏蔽与选择限制,并提供阅读美化与去广告。兼容 Chrome / Edge / Via 浏览器。</p>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>总开关</h2>
+        <label class="switch">
+          <input type="checkbox" id="masterEnabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="hint">关闭后将完全停止对页面的干预(不影响设置)。</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>通用设置</h2></div>
+      <div class="row">
+        <div class="row-text">
+          <div class="row-title">解除复制 / 选择 / 右键限制</div>
+          <div class="row-desc">在所有网站重新启用文本选择、右键菜单、复制、剪切与拖拽。</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="generalUnlock" /><span class="slider"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-text">
+          <div class="row-title">复制时清除版权尾巴</div>
+          <div class="row-desc">部分站点会在复制内容后追加"原文地址:…",启用后只复制你选中的纯文本。</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="cleanClipboard" /><span class="slider"></span></label>
+      </div>
+      <div class="row">
+        <div class="row-text">
+          <div class="row-title">显示悬浮快捷按钮</div>
+          <div class="row-desc">在支持的站点右下角显示按钮,一键复制选中或正文。</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="showFloatingBtn" /><span class="slider"></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>站点优化</h2>
+        <button class="btn ghost sm" id="btn-all-on" type="button">全部开启</button>
+      </div>
+      <p class="hint">针对特定网站提供复制解锁与阅读美化(去侧栏 / 去广告 / 加宽正文 / 自动展开)。</p>
+      <table class="site-table">
+        <thead>
+          <tr><th>站点</th><th>解锁复制</th><th>阅读美化</th></tr>
+        </thead>
+        <tbody id="site-body"></tbody>
+      </table>
+    </section>
+
+    <section class="card info">
+      <h2>使用说明</h2>
+      <ul>
+        <li>安装后默认在 CSDN / 知乎 / B站专栏 / 小红书 / 抖音 / 掘金 / 简书 / 百度文库 自动生效。</li>
+        <li>在任意网页右键可选择「复制解锁:复制选中内容」「强制解锁本页」「打开设置」。</li>
+        <li>如在某些站点仍无法复制,可点击弹窗「强制解锁本页」重新注入。</li>
+        <li><b>Via 浏览器</b>:在「设置 → 浏览器脚本/扩展」中加载本扩展 zip 即可,默认走兜底注入。</li>
+      </ul>
+    </section>
+
+    <footer class="page-foot">
+      <button class="btn ghost" id="btn-reset" type="button">恢复默认设置</button>
+      <span class="ver" id="ver"></span>
+    </footer>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

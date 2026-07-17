@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>复制解锁 & 网站优化助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div class="logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="10" width="24" height="30" rx="4" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+          <rect x="16" y="6" width="26" height="32" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+          <path d="M22 22 h12 M22 28 h12 M22 34 h7" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="title">
+        <h1>复制解锁</h1>
+        <p class="sub">网站优化助手</p>
+      </div>
+      <label class="switch" title="总开关">
+        <input type="checkbox" id="master" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="status" id="status">
+      <div class="status-row">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">检测中…</span>
+      </div>
+      <div class="host" id="status-host"></div>
+    </section>
+
+    <section class="group" id="general-group">
+      <h2>通用</h2>
+      <label class="row">
+        <span class="label">解除复制 / 选择 / 右键限制</span>
+        <label class="switch sm">
+          <input type="checkbox" id="generalUnlock" />
+          <span class="slider"></span>
+        </label>
+      </label>
+      <label class="row">
+        <span class="label">复制时清除版权尾巴</span>
+        <label class="switch sm">
+          <input type="checkbox" id="cleanClipboard" />
+          <span class="slider"></span>
+        </label>
+      </label>
+      <label class="row">
+        <span class="label">显示悬浮快捷按钮</span>
+        <label class="switch sm">
+          <input type="checkbox" id="showFloatingBtn" />
+          <span class="slider"></span>
+        </label>
+      </label>
+    </section>
+
+    <section class="group site-group" id="site-group" hidden>
+      <h2 id="site-title">当前站点</h2>
+      <label class="row">
+        <span class="label">解锁复制限制</span>
+        <label class="switch sm">
+          <input type="checkbox" id="siteUnlock" />
+          <span class="slider"></span>
+        </label>
+      </label>
+      <label class="row">
+        <span class="label">阅读美化 / 去广告</span>
+        <label class="switch sm">
+          <input type="checkbox" id="siteBeautify" />
+          <span class="slider"></span>
+        </label>
+      </label>
+    </section>
+
+    <section class="actions">
+      <button class="btn" id="btn-copy" type="button">复制选中内容</button>
+      <button class="btn ghost" id="btn-force" type="button">强制解锁本页</button>
+    </section>
+
+    <footer class="foot">
+      <button class="link" id="btn-options" type="button">设置</button>
+      <span class="ver" id="ver"></span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
